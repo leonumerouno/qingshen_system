@@ -1,0 +1,1933 @@
+/* 全局样式 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    background-color: #f5f7fa;
+    color: #333;
+    line-height: 1.6;
+}
+
+.dashboard {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* 顶部导航栏 */
+.header {
+    background: linear-gradient(135deg, #a8c0ff 0%, #b8d4ff 100%);
+    color: #2c3e50;
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+}
+
+.nav-tabs {
+    display: flex;
+    gap: 30px;
+}
+
+.tab {
+    padding: 8px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    position: relative;
+}
+
+.tab-icon {
+    font-size: 18px;
+    transition: all 0.3s ease;
+    color: rgba(44, 62, 80, 0.7);
+    width: 18px;
+    text-align: center;
+}
+
+.tab.active .tab-icon {
+    color: #2c3e50;
+}
+
+.tab:hover .tab-icon {
+    color: rgba(44, 62, 80, 0.9);
+}
+
+.tab.active {
+    background-color: rgba(44, 62, 80, 0.1);
+    color: #2c3e50;
+}
+
+.tab:hover:not(.active) {
+    background-color: rgba(44, 62, 80, 0.05);
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.weather-info {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: #2c3e50;
+}
+
+.weather-icon {
+    color: #ffc107;
+    font-size: 14px;
+}
+
+.humidity-icon {
+    color: #2196f3;
+    font-size: 12px;
+}
+
+.task-summary {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 13px;
+}
+
+.task-summary .task-item {
+    font-weight: 500;
+    background: none;
+    border: none;
+    padding: 0;
+    border-radius: 0;
+    box-shadow: none;
+    transition: none;
+}
+
+.task-summary .task-item:hover {
+    transform: none;
+    box-shadow: none;
+}
+
+.task-summary .task-item.in-progress {
+    color: #1976d2;
+}
+
+.task-summary .task-item.completed {
+    color: #4caf50;
+}
+
+.task-summary .task-item.abnormal {
+    color: #f44336;
+    position: relative;
+}
+
+
+
+.date-info {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    color: #2c3e50;
+}
+
+.date-info i {
+    font-size: 12px;
+    color: #666;
+}
+
+.settings-icon {
+    color: #666;
+    font-size: 16px;
+    cursor: pointer;
+    padding: 8px;
+    border-radius: 50%;
+    transition: all 0.3s ease;
+}
+
+.settings-icon:hover {
+    background: rgba(44, 62, 80, 0.1);
+    color: #2c3e50;
+}
+
+.user-section {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.user-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: #f5f5f5;
+    border: 2px solid #4caf50;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #666;
+    font-size: 14px;
+}
+
+.user-role {
+    font-size: 13px;
+    font-weight: 500;
+    color: #2c3e50;
+}
+
+/* 主要内容区域 */
+.main-content {
+    display: flex;
+    flex: 1;
+    gap: 10px;
+    padding: 10px;
+    min-height: calc(100vh - 200px);
+}
+
+/* 左侧面板 */
+.left-panel {
+    flex: 0 0 420px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.section {
+    background: white;
+    border-radius: 12px;
+    padding: 15px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    border: 1px solid #e8eaed;
+}
+
+.section h3 {
+    margin-bottom: 12px;
+    color: #2c3e50;
+    font-size: 16px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.section-header h3 {
+    margin-bottom: 0;
+}
+
+.section-controls {
+    display: flex;
+    gap: 8px;
+}
+
+.control-btn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    background: white;
+    color: #374151;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.control-btn:hover {
+    background: #f9fafb;
+    border-color: #9ca3af;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.control-btn:active {
+    transform: translateY(1px);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.control-btn i {
+    font-size: 11px;
+    color: #6b7280;
+}
+
+.count-badge {
+    background: #e3f2fd;
+    color: #1976d2;
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 600;
+    display: inline-block;
+    line-height: 1.2;
+    border: 1px solid #bbdefb;
+    box-shadow: 0 1px 3px rgba(25, 118, 210, 0.1);
+    transition: all 0.3s ease;
+}
+
+.count-badge:hover {
+    background: #bbdefb;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 6px rgba(25, 118, 210, 0.2);
+}
+
+/* 任务列表样式 */
+.task-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.task-item {
+    border: 1px solid #e8eaed;
+    border-radius: 8px;
+    padding: 15px;
+    background: #fafbfc;
+    transition: all 0.3s ease;
+}
+
+.task-item:hover {
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    transform: translateY(-2px);
+}
+
+.task-item.high-priority {
+    border-left: 4px solid #e74c3c;
+}
+
+.task-item.medium-priority {
+    border-left: 4px solid #f8b195;
+}
+
+.priority-badge {
+    background: #e74c3c;
+    color: white;
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.priority-badge.high-priority {
+    background: #e74c3c;
+    color: white;
+    box-shadow: 0 1px 3px rgba(231, 76, 60, 0.3);
+}
+
+.priority-badge.medium-priority {
+    background: #f8b195;
+    color: #d35400;
+    box-shadow: 0 1px 3px rgba(248, 177, 149, 0.3);
+}
+
+.task-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.task-id {
+    font-weight: 600;
+    color: #2c3e50;
+    font-size: 14px;
+}
+
+.priority-badge {
+    background: #e74c3c;
+    color: white;
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.task-details {
+    margin-bottom: 12px;
+}
+
+.route {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+.origin, .destination {
+    color: #2c3e50;
+    font-weight: 500;
+}
+
+.arrow {
+    color: #7f8c8d;
+    font-weight: bold;
+}
+
+.cargo {
+    color: #34495e;
+    font-size: 13px;
+    margin-bottom: 6px;
+}
+
+.eta {
+    color: #7f8c8d;
+    font-size: 12px;
+    margin-bottom: 8px;
+}
+
+.status {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.status.in-transit {
+    background: #e8f5e8;
+    color: #27ae60;
+}
+
+.status.delayed {
+    background: #fff3cd;
+    color: #f39c12;
+}
+
+.task-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+/* 智能任务分配 */
+.allocation-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.strategy-selector {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 15px;
+    background: #f8f9fa;
+    border-radius: 12px;
+    border: 1px solid #e9ecef;
+}
+
+.strategy-selector label {
+    font-size: 14px;
+    color: #2c3e50;
+    font-weight: 500;
+    white-space: nowrap;
+    min-width: 80px;
+}
+
+.factors {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 15px;
+    background: #f8f9fa;
+    border-radius: 12px;
+    border: 1px solid #e9ecef;
+    flex-wrap: wrap;
+}
+
+.factors label {
+    font-size: 14px;
+    color: #2c3e50;
+    font-weight: 500;
+    white-space: nowrap;
+    min-width: 80px;
+    flex-shrink: 0;
+}
+
+.checkbox-group {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    flex: 1;
+}
+
+.smart-allocate-btn {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border: none;
+    border-radius: 25px;
+    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.3);
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    font-weight: 600;
+    font-size: 16px;
+    padding: 15px 30px;
+    height: auto;
+}
+
+.smart-allocate-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(102, 126, 234, 0.5);
+}
+
+.smart-allocate-btn i {
+    font-size: 18px;
+}
+
+.route-plan-btn {
+    background: linear-gradient(135deg, #27ae60 0%, #2ecc71 100%);
+    border: none;
+    border-radius: 25px;
+    box-shadow: 0 6px 20px rgba(39, 174, 96, 0.3);
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    font-weight: 600;
+    font-size: 16px;
+    padding: 15px 30px;
+    height: auto;
+}
+
+.route-plan-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(39, 174, 96, 0.5);
+}
+
+.route-plan-btn i {
+    font-size: 18px;
+}
+
+/* 中间地图区域 */
+.middle-panel {
+    flex: 1 1 auto;
+    min-width: 600px;
+    background: white;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    border: 1px solid #e8eaed;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.map-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.map-section h3 {
+    color: #2c3e50;
+    font-size: 16px;
+    font-weight: 600;
+    margin: 0;
+}
+
+.map-filters {
+    display: flex;
+    gap: 8px;
+}
+
+.filter-btn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    border: 1px solid #e8eaed;
+    background: #f8f9fa;
+    color: #6c757d;
+    cursor: pointer;
+    min-width: 70px;
+    justify-content: center;
+}
+
+.filter-btn:hover {
+    background: #e9ecef;
+    color: #495057;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.filter-btn.active {
+    background: #007bff;
+    color: white;
+    border-color: #007bff;
+    box-shadow: 0 2px 4px rgba(0,123,255,0.3);
+}
+
+.filter-btn i {
+    font-size: 14px;
+}
+
+.map-container {
+    background: #f8f9fa;
+    border-radius: 8px;
+    padding: 20px;
+    height: 350px;
+    position: relative;
+    border: 1px solid #e8eaed;
+}
+
+.map-grid {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    background: linear-gradient(45deg, #f0f2f5 25%, transparent 25%), 
+                linear-gradient(-45deg, #f0f2f5 25%, transparent 25%), 
+                linear-gradient(45deg, transparent 75%, #f0f2f5 75%), 
+                linear-gradient(-45deg, transparent 75%, #f0f2f5 75%);
+    background-size: 20px 20px;
+    background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+}
+
+/* 位置标记 */
+.location {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+}
+
+.location-icon {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 2px solid white;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+
+.location-icon.green {
+    background: #27ae60;
+}
+
+.location-icon.orange {
+    background: #f39c12;
+}
+
+.location-icon.red {
+    background: #e74c3c;
+}
+
+.location-label {
+    font-size: 12px;
+    color: #2c3e50;
+    font-weight: 500;
+    background: rgba(255,255,255,0.9);
+    padding: 2px 6px;
+    border-radius: 4px;
+    white-space: nowrap;
+}
+
+/* 车辆 */
+.vehicle {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+}
+
+.vehicle-icon {
+    width: 24px;
+    height: 16px;
+    border-radius: 4px;
+    border: 2px solid white;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    position: relative;
+}
+
+.vehicle-icon::before {
+    content: '';
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    right: 2px;
+    bottom: 2px;
+    background: currentColor;
+    border-radius: 2px;
+}
+
+.vehicle-icon.blue {
+    color: #3498db;
+}
+
+.vehicle-icon.yellow {
+    color: #f1c40f;
+}
+
+.vehicle-icon.red {
+    color: #e74c3c;
+}
+
+.vehicle-icon.green {
+    color: #27ae60;
+}
+
+.vehicle-label {
+    font-size: 11px;
+    color: #2c3e50;
+    font-weight: 500;
+    background: rgba(255,255,255,0.9);
+    padding: 2px 4px;
+    border-radius: 3px;
+    white-space: nowrap;
+}
+
+.fault-badge {
+    background: #e74c3c;
+    color: white;
+    padding: 2px 6px;
+    border-radius: 10px;
+    font-size: 10px;
+    font-weight: 500;
+}
+
+/* 路径线 */
+.route-line {
+    position: absolute;
+    height: 2px;
+    background: currentColor;
+    transform-origin: left center;
+    z-index: 1;
+    width: 100px;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.route-line.blue-route {
+    color: #3498db;
+    width: 120px;
+    top: 25%;
+    left: 20%;
+    transform: rotate(45deg);
+}
+
+.route-line.orange-route {
+    color: #f39c12;
+    width: 100px;
+    top: 35%;
+    right: 25%;
+    transform: rotate(-30deg);
+}
+
+.route-line.green-route {
+    color: #27ae60;
+    width: 80px;
+    bottom: 35%;
+    left: 30%;
+    transform: rotate(60deg);
+}
+
+/* 位置和车辆的具体位置 */
+.a08-block { top: 20%; left: 15%; }
+.b12-block { top: 30%; right: 20%; }
+.c05-block { bottom: 30%; left: 25%; }
+.d03-block { bottom: 20%; right: 25%; }
+.center { top: 50%; left: 50%; transform: translate(-50%, -50%); }
+.congestion { top: 40%; left: 60%; }
+
+.truck-1 { top: 25%; left: 20%; }
+.truck-2 { top: 35%; right: 25%; }
+.truck-3 { bottom: 35%; left: 30%; }
+.truck-4 { bottom: 25%; right: 30%; }
+
+/* 右侧面板 */
+.right-panel {
+    flex: 0 0 420px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    background: white;
+    border-radius: 12px;
+    padding: 15px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    border: 1px solid #e8eaed;
+}
+
+/* 车辆资源列表面板 */
+.vehicle-list-panel {
+    background: white;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    border: 1px solid #e8eaed;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    max-height: 300px;
+}
+
+.vehicle-list-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.vehicle-list-header h3 {
+    color: #2c3e50;
+    font-size: 16px;
+    font-weight: 600;
+    margin: 0;
+}
+
+.vehicle-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    flex: 1;
+    overflow-y: auto;
+}
+
+.vehicle-list-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 1px solid transparent;
+}
+
+.vehicle-list-item:hover {
+    background: #f8f9fa;
+    border-color: #e8eaed;
+}
+
+.vehicle-status-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 14px;
+}
+
+.vehicle-status-icon.in-transit {
+    background: #3498db;
+}
+
+.vehicle-status-icon.delayed {
+    background: #f39c12;
+}
+
+.vehicle-status-icon.fault {
+    background: #e74c3c;
+}
+
+.vehicle-status-icon.available {
+    background: #27ae60;
+}
+
+.vehicle-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.vehicle-info .vehicle-id {
+    font-weight: 600;
+    color: #2c3e50;
+    font-size: 14px;
+}
+
+.vehicle-info .vehicle-details {
+    color: #7f8c8d;
+    font-size: 12px;
+}
+
+.arrow-icon {
+    color: #bdc3c7;
+    font-size: 12px;
+}
+
+.view-all-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 10px 0;
+    border-top: 1px solid #e8eaed;
+    margin-top: auto;
+}
+
+.view-all-link a {
+    color: #3498db;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.view-all-link i {
+    font-size: 10px;
+    color: #3498db;
+}
+
+/* 车辆列表 */
+.vehicle-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 15px;
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.vehicle-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px;
+    border: 1px solid #e8eaed;
+    border-radius: 8px;
+    background: #fafbfc;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.vehicle-item:hover {
+    background: #f0f2f5;
+    border-color: #3498db;
+}
+
+.vehicle-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.vehicle-id {
+    font-weight: 600;
+    color: #2c3e50;
+    font-size: 14px;
+}
+
+.vehicle-type {
+    color: #7f8c8d;
+    font-size: 12px;
+}
+
+.vehicle-status {
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 500;
+}
+
+.vehicle-status.in-transit {
+    background: #e8f5e8;
+    color: #27ae60;
+}
+
+.vehicle-status.delayed {
+    background: #fff3cd;
+    color: #f39c12;
+}
+
+.vehicle-status.fault {
+    background: #fdeaea;
+    color: #e74c3c;
+}
+
+.vehicle-status.available {
+    background: #e8f4fd;
+    color: #3498db;
+}
+
+.arrow-icon {
+    color: #bdc3c7;
+    font-size: 16px;
+}
+
+/* 任务详情面板 */
+.task-details-panel {
+    background: white;
+    border-radius: 8px;
+    padding: 20px;
+    border: 1px solid #e8eaed;
+}
+
+.vehicle-detail {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.vehicle-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #e8eaed;
+}
+
+.vehicle-header .vehicle-id {
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.vehicle-header .vehicle-type {
+    color: #7f8c8d;
+    font-size: 13px;
+}
+
+.status-badge {
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 500;
+}
+
+.status-badge.in-transit {
+    background: #e8f5e8;
+    color: #27ae60;
+}
+
+.eta-info {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 15px;
+    background: #f8f9fa;
+    border-radius: 8px;
+    border: 1px solid #e8eaed;
+}
+
+.driver-info {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px;
+    background: #f8f9fa;
+    border-radius: 8px;
+    border: 1px solid #e8eaed;
+}
+
+.driver-name {
+    font-weight: 600;
+    color: #2c3e50;
+}
+
+.phone-icon {
+    color: #3498db;
+    cursor: pointer;
+}
+
+.delivery-info {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 15px;
+    background: #f8f9fa;
+    border-radius: 8px;
+    border: 1px solid #e8eaed;
+}
+
+.info-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+}
+
+.info-row .label {
+    color: #7f8c8d;
+    font-weight: 500;
+}
+
+.info-row .value {
+    color: #2c3e50;
+    font-weight: 500;
+}
+
+.realtime-data {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    padding: 15px;
+    background: #f8f9fa;
+    border-radius: 8px;
+    border: 1px solid #e8eaed;
+}
+
+.realtime-data h4 {
+    margin: 0;
+    color: #2c3e50;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.data-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px solid #e8eaed;
+}
+
+.data-item:last-child {
+    border-bottom: none;
+}
+
+.data-label {
+    font-size: 12px;
+    color: #7f8c8d;
+    font-weight: 500;
+}
+
+.data-value {
+    font-size: 14px;
+    color: #2c3e50;
+    font-weight: 600;
+}
+
+.action-buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+    justify-content: center;
+}
+
+/* 全部任务列表面板 */
+
+
+/* 底部面板 */
+.bottom-panel {
+    background: white;
+    border-radius: 12px;
+    padding: 20px;
+    margin: 0 20px 20px 20px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    border: 1px solid #e8eaed;
+}
+
+.task-table-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.task-table-section h3 {
+    color: #2c3e50;
+    font-size: 16px;
+    font-weight: 600;
+    margin: 0;
+}
+
+.table-filters {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.table-filters .el-button {
+    font-size: 13px;
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-weight: 500;
+}
+
+.table-filters .el-select {
+    min-width: 120px;
+}
+
+.table-filters .el-select .el-input__inner {
+    font-size: 13px;
+    color: #2c3e50;
+}
+
+.status-select {
+    padding: 8px 12px;
+    border: 1px solid #e8eaed;
+    border-radius: 6px;
+    font-size: 13px;
+    color: #2c3e50;
+    background: white;
+    min-width: 120px;
+    cursor: pointer;
+}
+
+.status-select:focus {
+    outline: none;
+    border-color: #007bff;
+    box-shadow: 0 0 0 2px rgba(0,123,255,0.25);
+}
+
+.task-table {
+    overflow-x: auto;
+    overflow-y: auto;
+    max-height: 250px;
+}
+
+.task-table table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.task-table th {
+    background: #f8f9fa;
+    padding: 12px;
+    text-align: left;
+    font-weight: 600;
+    color: #2c3e50;
+    border-bottom: 2px solid #e8eaed;
+}
+
+.task-table td {
+    padding: 12px;
+    border-bottom: 1px solid #e8eaed;
+    color: #2c3e50;
+}
+
+.task-table tr:hover {
+    background: #f8f9fa;
+}
+
+.task-table .status-badge {
+    display: inline-block;
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 500;
+}
+
+.task-table .status-badge.completed {
+    background: #e8f5e8;
+    color: #27ae60;
+}
+
+.task-table .status-badge.in-transit {
+    background: #e8f5e8;
+    color: #27ae60;
+}
+
+.task-table .status-badge.delayed {
+    background: #fff3cd;
+    color: #f39c12;
+}
+
+/* 园区管理页面特定样式 */
+
+/* 实时动态 */
+.metrics-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.metric-item {
+    text-align: center;
+    padding: 15px;
+    background: #f8f9fa;
+    border-radius: 8px;
+    border: 1px solid #e8eaed;
+}
+
+.metric-label {
+    font-size: 12px;
+    color: #666;
+    margin-bottom: 8px;
+}
+
+.metric-value {
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.metric-value.blue { color: #1976d2; }
+.metric-value.green { color: #4caf50; }
+.metric-value.purple { color: #9c27b0; }
+.metric-value.yellow { color: #ff9800; }
+
+.entry-types h4 {
+    font-size: 14px;
+    margin-bottom: 15px;
+    color: #2c3e50;
+}
+
+.progress-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.progress-label {
+    flex: 0 0 80px;
+    font-size: 13px;
+    color: #666;
+}
+
+.progress-bar {
+    flex: 1;
+    height: 8px;
+    background: #e8eaed;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    border-radius: 4px;
+    transition: width 0.3s ease;
+}
+
+.progress-fill.green { background: #4caf50; }
+.progress-fill.blue { background: #1976d2; }
+
+.progress-value {
+    flex: 0 0 60px;
+    font-size: 12px;
+    color: #666;
+    text-align: right;
+}
+
+/* 装卸区监控 */
+.loading-bays {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.bay-item {
+    border: 1px solid #e8eaed;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.bay-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 15px;
+    background: #f8f9fa;
+    border-bottom: 1px solid #e8eaed;
+}
+
+.bay-title {
+    font-weight: 500;
+    color: #2c3e50;
+}
+
+.bay-status {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12px;
+    padding: 4px 8px;
+    border-radius: 12px;
+}
+
+.bay-status.idle {
+    background: #e8f5e8;
+    color: #4caf50;
+}
+
+.bay-status.loading {
+    background: #e3f2fd;
+    color: #1976d2;
+}
+
+.bay-video {
+    height: 120px;
+    overflow: hidden;
+    background: #000;
+    position: relative;
+}
+
+.bay-video video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* 添加监控画面效果 */
+.bay-video::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(45deg, transparent 30%, rgba(255,255,255,0.1) 50%, transparent 70%);
+    pointer-events: none;
+    z-index: 1;
+    animation: scanline 2s linear infinite;
+}
+
+@keyframes scanline {
+    0% { transform: translateY(-100%); }
+    100% { transform: translateY(100%); }
+}
+
+/* 园区平面图 */
+.park-layout {
+    background: #0a0e14;
+    border-radius: 8px;
+    padding: 0;
+    margin-bottom: 15px;
+    overflow: hidden;
+    position: relative;
+}
+
+.park-map {
+    width: 100%;
+    height: 500px;
+    display: block;
+    background: #0a0e14;
+}
+
+/* 交互效果 */
+.park-map .area {
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.park-map .area:hover {
+    opacity: 0.9;
+    filter: brightness(1.2);
+}
+
+.park-map .area rect {
+    transition: all 0.3s ease;
+}
+
+.park-map .area:hover rect {
+    fill: #00d4aa !important;
+    opacity: 1 !important;
+}
+
+/* 交易金额提示框 */
+.tooltip {
+    pointer-events: none;
+    z-index: 1000;
+}
+
+.tooltip rect {
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+}
+
+/* 区域悬停效果 */
+.park-map .area {
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.park-map .area:hover {
+    opacity: 0.9;
+    filter: brightness(1.2);
+}
+
+.park-map .area rect {
+    transition: all 0.3s ease;
+}
+
+.park-map .area:hover rect {
+    fill: #00d4aa !important;
+    opacity: 1 !important;
+}
+
+/* 大门交互 */
+.gates rect {
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.gates rect:hover {
+    fill: #00d4aa !important;
+    filter: brightness(1.5);
+}
+
+/* 道路交互 */
+.roads rect {
+    transition: all 0.3s ease;
+}
+
+.roads rect:hover {
+    fill: #3a4b5a !important;
+}
+
+/* 数据框样式 */
+.park-map text {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.5);
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .park-map {
+        height: 400px;
+    }
+}
+
+/* 负荷率图表 */
+.load-chart {
+    height: 250px;
+    padding: 10px;
+}
+
+/* 包装线状态 */
+.packaging-lines {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.line-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px;
+    background: #f8f9fa;
+    border-radius: 6px;
+    border: 1px solid #e8eaed;
+}
+
+.line-icon {
+    margin-right: 8px;
+    color: #42a5f5;
+    font-size: 14px;
+}
+
+.line-name {
+    font-weight: 500;
+    color: #2c3e50;
+    flex: 1;
+}
+
+.line-status {
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.line-status.running {
+    background: #e8f5e8;
+    color: #4caf50;
+}
+
+.queue-info {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.queue-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px solid #e8eaed;
+}
+
+.queue-label {
+    font-size: 13px;
+    color: #666;
+}
+
+.queue-value {
+    font-weight: 600;
+    color: #2c3e50;
+}
+
+/* 仓储库存总览 */
+.storage-overview {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.storage-item {
+    border: 1px solid #e8eaed;
+    border-radius: 8px;
+    overflow: hidden;
+    background: white;
+}
+
+.storage-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 15px;
+    background: #f8f9fa;
+    border-bottom: 1px solid #e8eaed;
+}
+
+.storage-name {
+    font-weight: 500;
+    color: #2c3e50;
+}
+
+.storage-percentage {
+    font-weight: 600;
+    color: #1976d2;
+}
+
+.storage-progress {
+    padding: 15px 15px 10px;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 8px;
+    background: #f0f0f0;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    border-radius: 4px;
+    transition: width 0.3s ease;
+}
+
+.progress-fill.fresh {
+    background: linear-gradient(90deg, #42a5f5 0%, #1976d2 100%);
+}
+
+.progress-fill.dried {
+    background: linear-gradient(90deg, #ff9800 0%, #f57c00 100%);
+}
+
+.storage-details {
+    padding: 0 15px 15px;
+}
+
+.storage-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.storage-current {
+    font-size: 13px;
+    color: #666;
+}
+
+.storage-env {
+    font-size: 13px;
+    color: #666;
+    font-weight: 500;
+}
+
+.storage-wave {
+    height: 40px;
+    position: relative;
+    overflow: hidden;
+}
+
+.wave-graph {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.wave-path {
+    fill: none;
+    stroke-width: 2;
+    animation: wave-animation 3s ease-in-out infinite;
+}
+
+.wave-path.fresh {
+    fill: rgba(66, 165, 245, 0.2);
+    stroke: #42a5f5;
+}
+
+.wave-path.dried {
+    fill: rgba(255, 152, 0, 0.2);
+    stroke: #ff9800;
+}
+
+@keyframes wave-animation {
+    0%, 100% {
+        d: path("M0,20 Q25,10 50,20 T100,20 T150,20 T200,20 L200,40 L0,40 Z");
+    }
+    50% {
+        d: path("M0,20 Q25,15 50,20 T100,15 T150,20 T200,20 L200,40 L0,40 Z");
+    }
+}
+
+/* KPI网格 */
+.kpi-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.kpi-item {
+    padding: 15px;
+    background: #f8f9fa;
+    border-radius: 8px;
+    border: 1px solid #e8eaed;
+}
+
+.kpi-title {
+    font-size: 12px;
+    color: #666;
+    margin-bottom: 8px;
+}
+
+.kpi-data {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.kpi-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.kpi-label {
+    font-size: 12px;
+    color: #666;
+}
+
+.kpi-value {
+    font-weight: 600;
+    color: #2c3e50;
+    font-size: 13px;
+}
+
+/* 车辆表格 */
+.vehicle-table {
+    overflow-x: auto;
+}
+
+.vehicle-table table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+}
+
+.vehicle-table th,
+.vehicle-table td {
+    padding: 8px;
+    text-align: left;
+    border-bottom: 1px solid #e8eaed;
+}
+
+.vehicle-table th {
+    background: #f8f9fa;
+    font-weight: 500;
+    color: #2c3e50;
+}
+
+.status-badge {
+    display: inline-block;
+    padding: 2px 6px;
+    border-radius: 8px;
+    font-size: 10px;
+    font-weight: 500;
+    border: 1px solid;
+}
+
+.status-badge.arrived {
+    background: #e8f5e8;
+    color: #4caf50;
+    border-color: #4caf50;
+}
+
+.status-badge.loading {
+    background: #e3f2fd;
+    color: #1976d2;
+    border-color: #1976d2;
+}
+
+.status-badge.scheduled {
+    background: #f5f5f5;
+    color: #666;
+    border-color: #666;
+}
+
+.status-badge.delayed {
+    background: #ffebee;
+    color: #f44336;
+    border-color: #f44336;
+}
+
+.action-link {
+    color: #1976d2;
+    text-decoration: none;
+    font-size: 11px;
+}
+
+.action-link:hover {
+    text-decoration: underline;
+}
+
+/* 响应式设计 */
+@media (max-width: 1200px) {
+    .main-content {
+        flex-direction: column;
+        height: auto;
+    }
+    
+    .left-panel, .right-panel {
+        flex: 1 1 100%;
+    }
+    
+    .middle-panel {
+        order: -1;
+    }
+}
+.left-panel  { order: 0; }
+.middle-panel{ order: 1; }  /* 地图与任务表所在列 */
+.right-panel { order: 2; }
+
+@media (max-width: 768px) {
+    .header {
+        flex-direction: column;
+        gap: 15px;
+        padding: 15px;
+    }
+    
+    .header-right {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+    
+    .user-section {
+        align-items: center;
+    }
+    
+    .main-content {
+        padding: 15px;
+    }
+    
+    .task-table {
+        font-size: 12px;
+    }
+    
+    .task-table th,
+    .task-table td {
+        padding: 8px;
+    }
+    
+    .map-header {
+        flex-direction: column;
+        gap: 10px;
+        align-items: flex-start;
+    }
+    
+    .map-filters {
+        align-self: flex-end;
+    }
+    
+    .filter-btn {
+        padding: 6px 10px;
+        font-size: 12px;
+        min-width: 60px;
+    }
+    
+    .task-table-header {
+        flex-direction: column;
+        gap: 10px;
+        align-items: flex-start;
+    }
+    
+    .table-filters {
+        align-self: flex-end;
+    }
+    
+    .vehicle-list-panel {
+        max-height: 250px;
+    }
+    
+    .vehicle-list-item {
+        padding: 10px;
+    }
+    
+    .vehicle-status-icon {
+        width: 28px;
+        height: 28px;
+        font-size: 12px;
+    }
+}
+
+/* 滚动条样式 */
+::-webkit-scrollbar {
+    width: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #a8a8a8;
+}
+
+/* 动画效果 */
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+.vehicle-item:hover .arrow-icon {
+    animation: pulse 1s infinite;
+}
+
+.location-icon, .vehicle-icon {
+    transition: all 0.3s ease;
+}
+
+.location-icon:hover, .vehicle-icon:hover {
+    transform: scale(1.2);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+} 
+
+.left-panel  { order: 0; }
+.middle-panel{ order: 1; }  /* 地图与任务表所在列 */
+.right-panel { order: 2; }
+
+ 

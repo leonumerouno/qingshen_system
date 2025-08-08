@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>青神县运输调度系统</title>
+    <link rel="stylesheet" href="https://unpkg.com/element-plus/dist/index.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <script src="https://unpkg.com/element-plus/dist/index.full.js"></script>
+    <script src="https://unpkg.com/@element-plus/icons-vue"></script>
+    <!-- 高德地图API -->
+    <script type="text/javascript" src="https://webapi.amap.com/maps?v=2.0&key=5a6d6d8e9f3cfad49495985e72459c39"></script>
+    <script src="https://webapi.amap.com/ui/1.1/main.js"></script>
+    <!-- 路线规划API密钥配置 -->
+    <script>
+        // 配置两个不同的API密钥
+        window.AMAP_CONFIG = {
+            mapKey: '5a6d6d8e9f3cfad49495985e72459c39', // 基础地图API密钥
+            routeKey: '7db2767e63690ad75c821982b67df4c6' // 路线规划API密钥
+        };
+    </script>
+</head>
+<body>
+    <div id="app">
+        <div class="dashboard">
+            <!-- 顶部导航栏 -->
+            <div class="header">
+                <div class="nav-tabs">
+                    <div class="tab active">
+                        <i class="fas fa-truck tab-icon"></i>
+                        <span>运输调度</span>
+                    </div>
+                    <div class="tab" @click="switchToParkManagement">
+                        <i class="fas fa-map-marker-alt tab-icon"></i>
+                        <span>园区管理</span>
+                    </div>
+                                         <div class="tab" @click="switchToFarmlandDetails">
+                         <i class="fas fa-seedling tab-icon"></i>
+                         <span>农田详情</span>
+                     </div>
+                </div>
+                
+                <div class="header-right">
+                    <div class="weather-info">
+                        <i class="fas fa-sun weather-icon"></i>
+                        <span class="weather-text">青神县 26°C</span>
+                        <i class="fas fa-tint humidity-icon"></i>
+                        <span class="humidity-text">10%</span>
+                    </div>
+                    <div class="task-summary">
+                        <span class="task-item in-progress">进行中: 8</span>
+                        <span class="task-item completed">已完成: 24</span>
+                        <span class="task-item abnormal">异常: 2</span>
+                    </div>
+                    <div class="date-info">
+                        <i class="fas fa-calendar-alt"></i>
+                        <span>2023-06-15</span>
+                    </div>
+                    <div class="settings-icon">
+                        <i class="fas fa-cog"></i>
+                    </div>
+                    <div class="user-section">
+                        <div class="user-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <span class="user-role">管理员</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 主要内容区域 -->
+            <div class="main-content">
+                <!-- 左侧面板 -->
+                <div class="left-panel">
+                    <!-- 正在配送的运输任务 -->
+                    <div class="section">
+                        <h3>正在配送的运输任务 <span class="count-badge">8项</span></h3>
+                        <div class="task-list">
+                            <div class="task-item high-priority">
+                                <div class="task-header">
+                                    <span class="task-id">PD2023061501</span>
+                                    <span class="priority-badge high-priority">高优先级</span>
+                                </div>
+                                <div class="task-details">
+                                    <div class="route">
+                                        <span class="origin">青神县A08地块</span>
+                                        <span class="arrow">→</span>
+                                        <span class="destination">城南配送中心</span>
+                                    </div>
+                                    <div class="cargo">新鲜羊肚菌 3.5吨</div>
+                                    <div class="eta">预计到达: 今日 13:45</div>
+                                    <div class="status in-transit">运输中</div>
+                                </div>
+                                <div class="task-actions">
+                                    <el-button size="small" type="primary">追踪</el-button>
+                                    <el-button size="small">详情</el-button>
+                                </div>
+                            </div>
+
+                            <div class="task-item medium-priority">
+                                <div class="task-header">
+                                    <span class="task-id">PD2023061502</span>
+                                    <span class="priority-badge medium-priority">中优先级</span>
+                                </div>
+                                <div class="task-details">
+                                    <div class="route">
+                                        <span class="origin">青神县B12地块</span>
+                                        <span class="arrow">→</span>
+                                        <span class="destination">城东加工中心</span>
+                                    </div>
+                                    <div class="cargo">新鲜蔬菜 2.8吨</div>
+                                    <div class="eta">预计到达: 今日 15:30</div>
+                                    <div class="status in-transit">运输中</div>
+                                </div>
+                                <div class="task-actions">
+                                    <el-button size="small" type="primary">追踪</el-button>
+                                    <el-button size="small">详情</el-button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 智能任务分配 -->
+                    <div class="section">
+                        <h3>智能任务分配 <span class="count-badge">AI</span></h3>
+                        <div class="allocation-controls">
+                            <el-button type="primary" class="smart-allocate-btn">
+                                <i class="fas fa-magic"></i>
+                                <span>一键智能分配</span>
+                            </el-button>
+                            <div class="strategy-selector">
+                                <label>分配策略:</label>
+                                <el-select v-model="allocationStrategy" size="small">
+                                    <el-option label="时间最短" value="shortest-time"></el-option>
+                                    <el-option label="距离最短" value="shortest-distance"></el-option>
+                                    <el-option label="成本最低" value="lowest-cost"></el-option>
+                                </el-select>
+                            </div>
+                            <div class="factors">
+                                <label>考虑因素:</label>
+                                <div class="checkbox-group">
+                                    <el-checkbox v-model="weatherFactor" label="天气"></el-checkbox>
+                                    <el-checkbox v-model="roadFactor" label="路况"></el-checkbox>
+                                    <el-checkbox v-model="loadFactor" label="负载"></el-checkbox>
+                                </div>
+                            </div>
+                            <el-button type="success" class="route-plan-btn" @click="handleRoutePlanning">
+                                <i class="fas fa-route"></i>
+                                <span>路径规划模拟</span>
+                            </el-button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 中间地图区域 -->
+                <div class="middle-panel">
+                    <div class="map-section">
+                        <div class="map-header">
+                            <h3>青神县运输地图</h3>
+                            <div class="map-filters">
+                                <el-button size="small" type="primary" class="filter-btn active" @click="setActiveFilter('path')">
+                                    <i class="fas fa-route"></i>
+                                    <span>路径</span>
+                                </el-button>
+                                <el-button size="small" class="filter-btn" @click="setActiveFilter('vehicle')">
+                                    <i class="fas fa-truck"></i>
+                                    <span>车辆</span>
+                                </el-button>
+                                <el-button size="small" class="filter-btn" @click="setActiveFilter('road')">
+                                    <i class="fas fa-exclamation-triangle"></i>
+                                    <span>路况</span>
+                                </el-button>
+                            </div>
+                        </div>
+                        <div class="map-container">
+                            <div id="amap-container" style="width: 100%; height: 100%;"></div>
+                            <div class="map-controls">
+                                <div class="map-legend">
+                                    <div class="legend-item">
+                                        <span class="legend-color green"></span>
+                                        <span>农田地块</span>
+                                    </div>
+                                    <div class="legend-item">
+                                        <span class="legend-color blue"></span>
+                                        <span>运输车辆</span>
+                                    </div>
+                                    <div class="legend-item">
+                                        <span class="legend-color red"></span>
+                                        <span>拥堵路段</span>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 全部任务列表 -->
+                    <div class="section task-table-section">
+                        <div class="task-table-header">
+                            <h3>全部任务列表</h3>
+                            <div class="table-filters">
+                                <select v-model="statusFilter" @change="handleStatusFilterChange" class="status-select">
+                                    <option value="全部状态">全部状态</option>
+                                    <option value="运输中">运输中</option>
+                                    <option value="已完成">已完成</option>
+                                    <option value="已延迟">已延迟</option>
+                                </select>
+                                <el-button size="small" type="primary" @click="viewAllTasks">查看全部</el-button>
+                            </div>
+                        </div>
+                        
+                        <div class="task-table">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>配送ID</th>
+                                        <th>起点/终点</th>
+                                        <th>货物信息</th>
+                                        <th>车辆</th>
+                                        <th>状态</th>
+                                        <th>操作</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>PD2023061501</td>
+                                        <td>A08地块 → 城南配送中心</td>
+                                        <td>新鲜羊肚菌 3.5吨</td>
+                                        <td>川A-12345</td>
+                                        <td><span class="status-badge in-transit">运输中</span></td>
+                                        <td>
+                                            <el-button size="small" type="primary">追踪</el-button>
+                                            <el-button size="small">详情</el-button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>PD2023061502</td>
+                                        <td>B12地块 → 城东加工中心</td>
+                                        <td>新鲜蔬菜 2.8吨</td>
+                                        <td>川A-67890</td>
+                                        <td><span class="status-badge delayed">已延迟</span></td>
+                                        <td>
+                                            <el-button size="small" type="primary">追踪</el-button>
+                                            <el-button size="small">详情</el-button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>PD2023061503</td>
+                                        <td>C05地块 → 农产品市场</td>
+                                        <td>食用菌 1.2吨</td>
+                                        <td>川A-24680</td>
+                                        <td><span class="status-badge in-transit">运输中</span></td>
+                                        <td>
+                                            <el-button size="small" type="primary">追踪</el-button>
+                                            <el-button size="small">详情</el-button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>PD2023061428</td>
+                                        <td>D03地块 → 城北冷库</td>
+                                        <td>保鲜菇类 2.1吨</td>
+                                        <td>川A-97531</td>
+                                        <td><span class="status-badge completed">已完成</span></td>
+                                        <td>
+                                            <el-button size="small">详情</el-button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>PD2023061429</td>
+                                        <td>E07地块 → 城南配送中心</td>
+                                        <td>新鲜蔬菜 1.8吨</td>
+                                        <td>川A-54321</td>
+                                        <td><span class="status-badge in-transit">运输中</span></td>
+                                        <td>
+                                            <el-button size="small" type="primary">追踪</el-button>
+                                            <el-button size="small">详情</el-button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 右侧面板 -->
+                <div class="right-panel">
+                    <!-- 上半部分：车辆资源列表 -->
+                    <div class="vehicle-list-panel">
+                        <div class="vehicle-list-header">
+                            <h3>车辆资源列表</h3>
+                            <div class="count-badge">12辆</div>
+                        </div>
+                        
+                        <div class="vehicle-list">
+                            <div class="vehicle-list-item" @click="selectVehicle('川A-12345')">
+                                <div class="vehicle-status-icon in-transit">
+                                    <i class="fas fa-truck"></i>
+                                </div>
+                                <div class="vehicle-info">
+                                    <div class="vehicle-id">川A·12345</div>
+                                    <div class="vehicle-details">冷藏车|运输中</div>
+                                </div>
+                                <div class="arrow-icon">
+                                    <i class="fas fa-chevron-right"></i>
+                                </div>
+                            </div>
+                            
+                            <div class="vehicle-list-item" @click="selectVehicle('川A-67890')">
+                                <div class="vehicle-status-icon delayed">
+                                    <i class="fas fa-truck"></i>
+                                </div>
+                                <div class="vehicle-info">
+                                    <div class="vehicle-id">川A·67890</div>
+                                    <div class="vehicle-details">普通货车|已延迟</div>
+                                </div>
+                                <div class="arrow-icon">
+                                    <i class="fas fa-chevron-right"></i>
+                                </div>
+                            </div>
+                            
+                            <div class="vehicle-list-item" @click="selectVehicle('川A-13579')">
+                                <div class="vehicle-status-icon fault">
+                                    <i class="fas fa-truck"></i>
+                                </div>
+                                <div class="vehicle-info">
+                                    <div class="vehicle-id">川A·13579</div>
+                                    <div class="vehicle-details">冷藏车|故障</div>
+                                </div>
+                                <div class="arrow-icon">
+                                    <i class="fas fa-chevron-right"></i>
+                                </div>
+                            </div>
+                            
+                            <div class="vehicle-list-item" @click="selectVehicle('川A-24680')">
+                                <div class="vehicle-status-icon available">
+                                    <i class="fas fa-truck"></i>
+                                </div>
+                                <div class="vehicle-info">
+                                    <div class="vehicle-id">川A·24680</div>
+                                    <div class="vehicle-details">普通货车|运输中</div>
+                                </div>
+                                <div class="arrow-icon">
+                                    <i class="fas fa-chevron-right"></i>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="view-all-link">
+                            <a href="#" @click="viewAllVehicles">查看全部车辆</a>
+                            <i class="fas fa-chevron-right"></i>
+                        </div>
+                    </div>
+                    
+                    <!-- 下半部分：车辆详情 -->
+                    <div class="task-details-panel">
+                        <div class="vehicle-detail">
+                            <div class="vehicle-header">
+                                <div class="vehicle-id">川A-12345</div>
+                                <div class="vehicle-type">冷藏车</div>
+                                <div class="status-badge in-transit">运输中</div>
+                            </div>
+
+                            <div class="eta-info">
+                                <div class="info-row">
+                                    <span class="label">预计到达:</span>
+                                    <span class="value">14:30</span>
+                                </div>
+                                <div class="info-row">
+                                    <span class="label">剩余距离:</span>
+                                    <span class="value">12.5公里</span>
+                                </div>
+                            </div>
+
+                            <div class="driver-info">
+                                <div class="driver-name">张师傅</div>
+                                <el-icon class="phone-icon"><Phone /></el-icon>
+                            </div>
+
+                            <div class="delivery-info">
+                                <div class="info-row">
+                                    <span class="label">配送ID:</span>
+                                    <span class="value">PD2023061501</span>
+                                </div>
+                                <div class="info-row">
+                                    <span class="label">货物:</span>
+                                    <span class="value">新鲜羊肚菌 3.5吨</span>
+                                </div>
+                                <div class="info-row">
+                                    <span class="label">路线:</span>
+                                    <span class="value">A08地块 → 城南配送中心</span>
+                                </div>
+                            </div>
+
+                            <div class="realtime-data">
+                                <h4>实时数据</h4>
+                                <div class="data-item">
+                                    <span class="data-label">当前速度:</span>
+                                    <span class="data-value">45 km/h</span>
+                                </div>
+                                <div class="data-item">
+                                    <span class="data-label">温度:</span>
+                                    <span class="data-value">4°C</span>
+                                </div>
+                                <div class="data-item">
+                                    <span class="data-label">湿度:</span>
+                                    <span class="data-value">65%</span>
+                                </div>
+                            </div>
+
+                            <div class="action-buttons">
+                                <el-button type="primary" size="small">实时追踪</el-button>
+                                <el-button size="small">联系司机</el-button>
+                                <el-button size="small">查看详情</el-button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="map-init.js"></script>
+</body>
+</html> 

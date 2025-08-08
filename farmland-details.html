@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>农田详情仪表板</title>
+    <link rel="stylesheet" href="https://unpkg.com/element-plus/dist/index.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="farmland-styles.css">
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <script src="https://unpkg.com/element-plus/dist/index.full.js"></script>
+    <script src="https://unpkg.com/@element-plus/icons-vue"></script>
+</head>
+<body>
+    <div id="app">
+        <div class="dashboard">
+            <!-- 顶部导航栏 -->
+            <div class="header">
+                <div class="nav-tabs">
+                    <div class="tab" @click="switchToTransport">
+                        <i class="fas fa-truck tab-icon"></i>
+                        <span>运输调度</span>
+                    </div>
+                    <div class="tab" @click="switchToParkManagement">
+                        <i class="fas fa-map-marker-alt tab-icon"></i>
+                        <span>园区管理</span>
+                    </div>
+                    <div class="tab active">
+                        <i class="fas fa-seedling tab-icon"></i>
+                        <span>农田详情</span>
+                    </div>
+                </div>
+                
+                <div class="header-right">
+                    <div class="weather-info">
+                        <i class="fas fa-sun weather-icon"></i>
+                        <span class="weather-text">青神县 26°C</span>
+                        <i class="fas fa-tint humidity-icon"></i>
+                        <span class="humidity-text">10%</span>
+                    </div>
+                    <div class="task-summary">
+                        <span class="task-item in-progress">进行中: 8</span>
+                        <span class="task-item completed">已完成: 24</span>
+                        <span class="task-item abnormal">异常: 2</span>
+                    </div>
+                    <div class="date-info">
+                        <i class="fas fa-calendar-alt"></i>
+                        <span>2023-06-15</span>
+                    </div>
+                    <div class="settings-icon">
+                        <i class="fas fa-cog"></i>
+                    </div>
+                    <div class="user-section">
+                        <div class="user-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <span class="user-role">管理员</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 主要内容区域 -->
+            <div class="main-content">
+                <!-- 左侧面板 -->
+                <div class="left-panel">
+                    <!-- 青神县合作农田分布图 -->
+                    <div class="section">
+                        <div class="section-header">
+                            <h3>青神县合作农田分布图</h3>
+                        </div>
+                        <div class="farmland-map">
+                            <video autoplay muted loop style="width: 100%; height: 100%; object-fit: cover; border-radius: 8px; animation: slowPlay 2s linear infinite;">
+                                <source src="330.MP4" type="video/mp4">
+                                您的浏览器不支持视频播放。
+                            </video>
+                            <style>
+                                @keyframes slowPlay {
+                                    0% { transform: scale(1); }
+                                    100% { transform: scale(1); }
+                                }
+                                video {
+                                    animation-play-state: running;
+                                }
+                            </style>
+                            <script>
+                                document.addEventListener('DOMContentLoaded', function() {
+                                    const video = document.querySelector('.farmland-map video');
+                                    if (video) {
+                                        video.playbackRate = 0.5;
+                                    }
+                                });
+                            </script>
+                        </div>
+                    </div>
+
+                    <!-- 合作农田统计 -->
+                    <div class="section">
+                        <div class="section-header">
+                            <h3>合作农田统计</h3>
+                            <a href="#" class="view-all-link">查看全部</a>
+                        </div>
+                        <div class="farmland-stats">
+                            <div class="stat-item">
+                                <div class="stat-label">总合作面积</div>
+                                <div class="stat-value">1,250亩</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-label">当前种植羊肚菌面积</div>
+                                <div class="stat-value">850亩</div>
+                            </div>
+                            <div class="stat-divider">
+                                <h4>按状态划分</h4>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-label">生长期</div>
+                                <div class="stat-value">320亩</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-label">成熟期</div>
+                                <div class="stat-value">280亩</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-label">采摘期</div>
+                                <div class="stat-value">150亩</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-label">休耕/轮作</div>
+                                <div class="stat-value">100亩</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-label">合作农户数</div>
+                                <div class="stat-value">42户</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 右侧面板 -->
+                <div class="right-panel">
+                    <!-- 实时环境监测 -->
+                    <div class="section">
+                        <h3>实时环境监测</h3>
+                        <div class="environment-grid">
+                            <div class="env-item">
+                                <div class="env-icon">
+                                    <i class="fas fa-thermometer-half"></i>
+                                </div>
+                                <div class="env-content">
+                                    <div class="env-label">气温</div>
+                                    <div class="env-value">26.5°C</div>
+                                </div>
+                                <div class="env-trend up">
+                                    <i class="fas fa-arrow-up"></i>
+                                </div>
+                            </div>
+                            <div class="env-item">
+                                <div class="env-icon">
+                                    <i class="fas fa-tint"></i>
+                                </div>
+                                <div class="env-content">
+                                    <div class="env-label">空气湿度</div>
+                                    <div class="env-value">68%</div>
+                                </div>
+                                <div class="env-trend down">
+                                    <i class="fas fa-arrow-down"></i>
+                                </div>
+                            </div>
+                            <div class="env-item">
+                                <div class="env-icon">
+                                    <i class="fas fa-water"></i>
+                                </div>
+                                <div class="env-content">
+                                    <div class="env-label">土壤湿度</div>
+                                    <div class="env-value">72%</div>
+                                </div>
+                                <div class="env-trend stable">
+                                    <i class="fas fa-arrow-right"></i>
+                                </div>
+                            </div>
+                            <div class="env-item">
+                                <div class="env-icon">
+                                    <i class="fas fa-sun"></i>
+                                </div>
+                                <div class="env-content">
+                                    <div class="env-label">光照强度</div>
+                                    <div class="env-value">65 Klux</div>
+                                </div>
+                                <div class="env-trend up">
+                                    <i class="fas fa-arrow-up"></i>
+                                </div>
+                            </div>
+                            <div class="env-item">
+                                <div class="env-icon">
+                                    <i class="fas fa-wind"></i>
+                                </div>
+                                <div class="env-content">
+                                    <div class="env-label">风速/风向</div>
+                                    <div class="env-value">2.3 m/s</div>
+                                    <div class="env-sub">东南风</div>
+                                </div>
+                            </div>
+                            <div class="env-item">
+                                <div class="env-icon">
+                                    <i class="fas fa-cloud-rain"></i>
+                                </div>
+                                <div class="env-content">
+                                    <div class="env-label">当日累计降雨</div>
+                                    <div class="env-value">0 mm</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- A03地块农事记录 -->
+                    <div class="section">
+                        <div class="section-header">
+                            <h3>A03地块农事记录</h3>
+                            <a href="#" class="view-all-link">查看全部</a>
+                        </div>
+                        <div class="agricultural-records">
+                            <div class="record-item">
+                                <div class="record-icon sowing">
+                                    <i class="fas fa-seedling"></i>
+                                </div>
+                                <div class="record-content">
+                                    <div class="record-title">播种</div>
+                                    <div class="record-date">2023年4月15日</div>
+                                    <div class="record-details">品种: 羊肚菌M7, 播种量: 12kg/亩</div>
+                                </div>
+                            </div>
+                            <div class="record-item">
+                                <div class="record-icon irrigation">
+                                    <i class="fas fa-tint"></i>
+                                </div>
+                                <div class="record-content">
+                                    <div class="record-title">灌溉</div>
+                                    <div class="record-date">2023年5月2日</div>
+                                    <div class="record-details">方式: 滴灌, 时长: 45分钟, 湿度目标: 65%</div>
+                                </div>
+                            </div>
+                            <div class="record-item">
+                                <div class="record-icon fertilization">
+                                    <i class="fas fa-leaf"></i>
+                                </div>
+                                <div class="record-content">
+                                    <div class="record-title">施肥</div>
+                                    <div class="record-date">2023年5月20日</div>
+                                    <div class="record-details">类型: 有机肥, 用量: 50kg/亩</div>
+                                </div>
+                            </div>
+                            <div class="record-item">
+                                <div class="record-icon pest-control">
+                                    <i class="fas fa-bug"></i>
+                                </div>
+                                <div class="record-content">
+                                    <div class="record-title">除虫</div>
+                                    <div class="record-date">2023年6月5日</div>
+                                    <div class="record-details">方式: 生物防治, 使用天敌昆虫</div>
+                                </div>
+                            </div>
+                            <div class="record-item">
+                                <div class="record-icon maturity-check">
+                                    <i class="fas fa-check-circle"></i>
+                                </div>
+                                <div class="record-content">
+                                    <div class="record-title">成熟检查</div>
+                                    <div class="record-date">2023年6月12日</div>
+                                    <div class="record-details">成熟度: 85%, 预计可采摘日期: 6月15日</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="farmland-script.js"></script>
+</body>
+</html> 

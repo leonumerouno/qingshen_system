@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>农业园区管理仪表板</title>
+    <link rel="stylesheet" href="https://unpkg.com/element-plus/dist/index.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="park-styles.css">
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <script src="https://unpkg.com/element-plus/dist/index.full.js"></script>
+    <script src="https://unpkg.com/@element-plus/icons-vue"></script>
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+</head>
+<body>
+    <div id="app">
+        <div class="dashboard">
+            <!-- 顶部导航栏 -->
+            <div class="header">
+                <div class="nav-tabs">
+                    <div class="tab" @click="switchToTransport">
+                        <i class="fas fa-truck tab-icon"></i>
+                        <span>运输调度</span>
+                    </div>
+                    <div class="tab active">
+                        <i class="fas fa-map-marker-alt tab-icon"></i>
+                        <span>园区管理</span>
+                    </div>
+                                         <div class="tab" @click="switchToFarmlandDetails">
+                         <i class="fas fa-seedling tab-icon"></i>
+                         <span>农田详情</span>
+                     </div>
+                </div>
+                
+                <div class="header-right">
+                    <div class="weather-info">
+                        <i class="fas fa-sun weather-icon"></i>
+                        <span class="weather-text">青神县 26°C</span>
+                        <i class="fas fa-tint humidity-icon"></i>
+                        <span class="humidity-text">10%</span>
+                    </div>
+                    <div class="task-summary">
+                        <span class="task-item in-progress">进行中: 8</span>
+                        <span class="task-item completed">已完成: 24</span>
+                        <span class="task-item abnormal">异常: 2</span>
+                    </div>
+                    <div class="date-info">
+                        <i class="fas fa-calendar-alt"></i>
+                        <span>2023-06-15</span>
+                    </div>
+                    <div class="settings-icon">
+                        <i class="fas fa-cog"></i>
+                    </div>
+                    <div class="user-section">
+                        <div class="user-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <span class="user-role">管理员</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 主要内容区域 -->
+            <div class="main-content">
+                <!-- 左侧面板 -->
+                <div class="left-panel">
+                    <!-- 实时动态 -->
+                    <div class="section">
+                        <h3>实时动态</h3>
+                        <div class="metrics-grid">
+                            <div class="metric-item">
+                                <div class="metric-label">当前在园车辆</div>
+                                <div class="metric-value blue">8</div>
+                            </div>
+                            <div class="metric-item">
+                                <div class="metric-label">今日累计进厂</div>
+                                <div class="metric-value green">24</div>
+                            </div>
+                            <div class="metric-item">
+                                <div class="metric-label">今日累计出厂</div>
+                                <div class="metric-value purple">19</div>
+                            </div>
+                            <div class="metric-item">
+                                <div class="metric-label">预计1小时进厂</div>
+                                <div class="metric-value yellow">5</div>
+                            </div>
+                        </div>
+                        
+                        <div class="entry-types">
+                            <h4>今日进厂类型</h4>
+                            <div class="progress-item">
+                                <div class="progress-label">鲜菌采购</div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill green" style="width: 80%"></div>
+                                </div>
+                                <div class="progress-value">16车次</div>
+                            </div>
+                            <div class="progress-item">
+                                <div class="progress-label">干菌发货</div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill blue" style="width: 40%"></div>
+                                </div>
+                                <div class="progress-value">8车次</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 装卸区监控 -->
+                    <div class="section">
+                        <h3>装卸区监控</h3>
+                        <div class="loading-bays">
+                            <div class="bay-item">
+                                <div class="bay-header">
+                                    <span class="bay-title">1号装卸位</span>
+                                    <span class="bay-status idle">
+                                        <i class="fas fa-check"></i>
+                                        空闲
+                                    </span>
+                                </div>
+                                <div class="bay-video">
+                                    <video autoplay muted loop playsinline>
+                                        <source src="294.MP4" type="video/mp4">
+                                        您的浏览器不支持视频播放
+                                    </video>
+                                </div>
+                            </div>
+                            <div class="bay-item">
+                                <div class="bay-header">
+                                    <span class="bay-title">2号装卸位</span>
+                                    <span class="bay-status loading">
+                                        <i class="fas fa-truck"></i>
+                                        装卸中
+                                    </span>
+                                </div>
+                                <div class="bay-video">
+                                    <video autoplay muted loop playsinline>
+                                        <source src="305.MP4" type="video/mp4">
+                                        您的浏览器不支持视频播放
+                                    </video>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="view-all-link">
+                            <a href="#" @click="viewAllMonitoring">查看全部监控 ></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 中间面板 -->
+                <div class="middle-panel">
+                    <!-- 农业园区平面图 -->
+                    <div class="section">
+                        <div class="section-header">
+                            <h3>农业园区平面图</h3>
+                        </div>
+                        <div class="park-layout">
+                            <img src="1.jpg" alt="农业园区平面图" style="width: 75%; height: 75%; object-fit: contain; border-radius: 8px; margin: 20px auto; display: block;">
+                        </div>
+                    </div>
+
+                                         <!-- 区域实时负荷率 -->
+                     <div class="section">
+                         <h3>区域实时负荷率</h3>
+                         <div class="load-chart">
+                             <div id="loadRateChart" style="width: 100%; height: 250px;"></div>
+                         </div>
+                     </div>
+
+                     <!-- 今日已预约车辆 -->
+                     <div class="section">
+                         <div class="section-header">
+                             <h3>今日已预约车辆</h3>
+                             <div class="count-badge">12辆</div>
+                         </div>
+                         <div class="vehicle-table">
+                             <table>
+                                 <thead>
+                                     <tr>
+                                         <th>车牌号</th>
+                                         <th>货物类型</th>
+                                         <th>预约时间</th>
+                                         <th>状态</th>
+                                         <th>操作</th>
+                                     </tr>
+                                 </thead>
+                                 <tbody>
+                                     <tr>
+                                         <td>川A-87654</td>
+                                         <td>鲜菌采购</td>
+                                         <td>10:30</td>
+                                         <td><span class="status-badge arrived">已到达</span></td>
+                                         <td><a href="#" class="action-link">详情</a></td>
+                                     </tr>
+                                     <tr>
+                                         <td>川A-34567</td>
+                                         <td>干菌发货</td>
+                                         <td>11:15</td>
+                                         <td><span class="status-badge loading">装卸中</span></td>
+                                         <td><a href="#" class="action-link">详情</a></td>
+                                     </tr>
+                                     <tr>
+                                         <td>川A-98765</td>
+                                         <td>辅料</td>
+                                         <td>13:00</td>
+                                         <td><span class="status-badge scheduled">已预约</span></td>
+                                         <td><a href="#" class="action-link">详情</a></td>
+                                     </tr>
+                                     <tr>
+                                         <td>川A-23456</td>
+                                         <td>鲜菌采购</td>
+                                         <td>09:45</td>
+                                         <td><span class="status-badge delayed">已延迟</span></td>
+                                         <td><a href="#" class="action-link">详情</a></td>
+                                     </tr>
+                                 </tbody>
+                             </table>
+                         </div>
+                         <div class="view-all-link">
+                             <a href="#" @click="viewAllScheduledVehicles">查看全部预约车辆 ></a>
+                         </div>
+                     </div>
+                </div>
+
+                <!-- 右侧面板 -->
+                <div class="right-panel">
+                    <!-- 包装线状态 -->
+                    <div class="section">
+                        <h3>包装线状态</h3>
+                                                 <div class="packaging-lines">
+                             <div class="line-item">
+                                 <i class="fas fa-leaf line-icon"></i>
+                                 <span class="line-name">鲜品线</span>
+                                 <span class="line-status running">运行中</span>
+                             </div>
+                             <div class="line-item">
+                                 <i class="fas fa-box line-icon"></i>
+                                 <span class="line-name">干货线</span>
+                                 <span class="line-status running">运行中</span>
+                             </div>
+                         </div>
+                        <div class="queue-info">
+                            <div class="queue-item">
+                                <span class="queue-label">待烘干量</span>
+                                <span class="queue-value">350.5 KG</span>
+                            </div>
+                            <div class="queue-item">
+                                <span class="queue-label">待分拣量</span>
+                                <span class="queue-value">200.0 KG</span>
+                            </div>
+                            <div class="queue-item">
+                                <span class="queue-label">烘干线利用率</span>
+                                <span class="queue-value">75%</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 仓储库存总览 -->
+                    <div class="section">
+                        <h3>仓储库存总览</h3>
+                        <div class="storage-overview">
+                                                         <div class="storage-item">
+                                 <div class="storage-header">
+                                     <span class="storage-name">鲜品冷藏库</span>
+                                     <span class="storage-percentage">65%</span>
+                                 </div>
+                                 <div class="storage-progress">
+                                     <div class="progress-bar">
+                                         <div class="progress-fill fresh" style="width: 65%"></div>
+                                     </div>
+                                 </div>
+                                 <div class="storage-details">
+                                     <div class="storage-info">
+                                         <span class="storage-current">当前库存量: 3,250 KG</span>
+                                         <span class="storage-env">5°C / 68%</span>
+                                     </div>
+                                     <div class="storage-wave">
+                                         <svg class="wave-graph" viewBox="0 0 200 40" preserveAspectRatio="none">
+                                             <path class="wave-path fresh" d="M0,20 Q25,10 50,20 T100,20 T150,20 T200,20 L200,40 L0,40 Z"></path>
+                                         </svg>
+                                     </div>
+                                 </div>
+                             </div>
+                             <div class="storage-item">
+                                 <div class="storage-header">
+                                     <span class="storage-name">干货仓储库</span>
+                                     <span class="storage-percentage">32%</span>
+                                 </div>
+                                 <div class="storage-progress">
+                                     <div class="progress-bar">
+                                         <div class="progress-fill dried" style="width: 32%"></div>
+                                     </div>
+                                 </div>
+                                 <div class="storage-details">
+                                     <div class="storage-info">
+                                         <span class="storage-current">当前库存量: 850 KG</span>
+                                         <span class="storage-env">22°C / 45%</span>
+                                     </div>
+                                     <div class="storage-wave">
+                                         <svg class="wave-graph" viewBox="0 0 200 40" preserveAspectRatio="none">
+                                             <path class="wave-path dried" d="M0,20 Q25,10 50,20 T100,20 T150,20 T200,20 L200,40 L0,40 Z"></path>
+                                         </svg>
+                                     </div>
+                                 </div>
+                             </div>
+                        </div>
+                    </div>
+
+                                         <!-- 园区物流KPI -->
+                     <div class="section">
+                         <h3>园区物流KPI</h3>
+                         <div class="kpi-grid">
+                             <div class="kpi-item">
+                                 <div class="kpi-title">当日累计来货重量</div>
+                                 <div class="kpi-data">
+                                     <div class="kpi-row">
+                                         <span class="kpi-label">鲜菌</span>
+                                         <span class="kpi-value">4,520 KG</span>
+                                     </div>
+                                     <div class="kpi-row">
+                                         <span class="kpi-label">干菌/辅料</span>
+                                         <span class="kpi-value">850 KG</span>
+                                     </div>
+                                 </div>
+                             </div>
+                             <div class="kpi-item">
+                                 <div class="kpi-title">当日累计发货重量</div>
+                                 <div class="kpi-data">
+                                     <div class="kpi-row">
+                                         <span class="kpi-label">鲜菌</span>
+                                         <span class="kpi-value">3,280 KG</span>
+                                     </div>
+                                     <div class="kpi-row">
+                                         <span class="kpi-label">干货</span>
+                                         <span class="kpi-value">650 KG</span>
+                                     </div>
+                                 </div>
+                             </div>
+                             <div class="kpi-item">
+                                 <div class="kpi-title">车辆平均停靠时长</div>
+                                 <div class="kpi-value">42分钟</div>
+                             </div>
+                             <div class="kpi-item">
+                                 <div class="kpi-title">仓储周转率(日)</div>
+                                 <div class="kpi-value">12.5%</div>
+                             </div>
+                             <div class="kpi-item">
+                                 <div class="kpi-title">仓储周转率(周)</div>
+                                 <div class="kpi-value">85.3%</div>
+                             </div>
+                         </div>
+                     </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="park-script.js"></script>
+</body>
+</html> 
