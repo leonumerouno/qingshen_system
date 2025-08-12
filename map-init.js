@@ -114,6 +114,8 @@ function initFourLocationsMarkers() {
 function initMarkers() {
     // 农田地块坐标（青神县周边）
     const locations = [
+        { name: '青神县综合物流园区', position: [103.847, 29.831], type: 'center' },
+        { name: '百花村', position: [103.835, 29.825], type: 'farmland' },
         { name: 'A08地块', position: [103.847, 29.831], type: 'farmland' },
         { name: 'B12地块', position: [103.857, 29.841], type: 'farmland' },
         { name: 'C05地块', position: [103.837, 29.821], type: 'farmland' },
@@ -663,6 +665,156 @@ function clearCompleteRoute() {
     }
 }
 
+// 新增：绘制新任务路线（青神县综合物流园区到百花村）
+function drawNewTaskRoute() {
+    console.log('开始绘制新任务路线：青神县综合物流园区 → 百花村');
+    
+    // 清除之前的路线
+    clearCarRoute();
+    clearCompleteRoute();
+    clearNewTaskRoute();
+    
+    // 定义起点和终点坐标
+    const startPoint = { name: '青神县综合物流园区', position: [103.847, 29.831] };
+    const endPoint = { name: '百花村', position: [103.835, 29.825] }; // 使用尧家坝的坐标作为百花村
+    
+    // 检查是否有路线规划API密钥
+    if (!window.AMAP_CONFIG || !window.AMAP_CONFIG.routeKey || window.AMAP_CONFIG.routeKey === '请替换为您的路线规划API密钥') {
+        console.log('路线规划API密钥未配置，使用备选方案');
+        drawNewTaskFallbackRoute(startPoint, endPoint);
+        return;
+    }
+    
+    // 使用fetch API直接调用高德地图路线规划服务
+    console.log('使用路线规划API密钥:', window.AMAP_CONFIG.routeKey);
+    
+    const searchUrl = `https://restapi.amap.com/v3/direction/driving?key=${window.AMAP_CONFIG.routeKey}&origin=${startPoint.position[0]},${startPoint.position[1]}&destination=${endPoint.position[0]},${endPoint.position[1]}&strategy=1`;
+    
+    console.log('调用新任务路线规划API:', searchUrl);
+    
+    fetch(searchUrl)
+        .then(response => response.json())
+        .then(data => {
+            console.log('新任务路线规划API响应:', data);
+            if (data.status === '1' && data.route && data.route.paths) {
+                // 解析路线路径
+                const pathString = data.route.paths[0].steps.map(step => step.polyline).join(';');
+                const path = pathString.split(';').map(point => {
+                    const [lng, lat] = point.split(',').map(Number);
+                    return [lng, lat];
+                });
+                
+                console.log('解析的新任务路线路径:', path);
+                
+                // 创建路线线条
+                const routeLine = new AMap.Polyline({
+                    path: path,
+                    strokeColor: '#e74c3c',
+                    strokeWeight: 8,
+                    strokeOpacity: 0.9,
+                    strokeStyle: 'solid',
+                    zIndex: 1000
+                });
+
+                routeLine.setMap(map);
+                window.newTaskRoute = routeLine;
+                
+                // 显示路线信息
+                const routeInfo = new AMap.InfoWindow({
+                    content: `<div style="padding: 15px; min-width: 300px;">
+                        <h4 style="margin: 0 0 10px 0; color: #e74c3c;">🚗 新任务运输路线</h4>
+                        <p style="margin: 5px 0;">📍 起点：青神县综合物流园区</p>
+                        <p style="margin: 5px 0;">📍 终点：百花村</p>
+                        <p style="margin: 5px 0;">📏 实际距离：${(data.route.paths[0].distance / 1000).toFixed(2)}公里</p>
+                        <p style="margin: 5px 0;">⏱️ 预计时间：${Math.round(data.route.paths[0].duration / 60)}分钟</p>
+                        <p style="margin: 5px 0;">🛣️ 路线类型：沿实际道路</p>
+                        <p style="margin: 5px 0;">📦 货物：农产品配送 2.5吨</p>
+                        <p style="margin: 5px 0;">🚛 车辆：川A-00001</p>
+                        <p style="margin: 5px 0;">🎯 任务ID：PD2023061500</p>
+                    </div>`
+                });
+                
+                const midPoint = path[Math.floor(path.length / 2)];
+                setTimeout(() => {
+                    routeInfo.open(map, midPoint);
+                }, 1000);
+                
+                // 调整地图视野以显示完整路线
+                map.setFitView([routeLine], false, [60, 60, 60, 60]);
+                
+                console.log('新任务路线已绘制完成，使用真实道路路径');
+            } else {
+                console.error('新任务路线规划API返回错误:', data);
+                // 如果API失败，使用备选方案
+                drawNewTaskFallbackRoute(startPoint, endPoint);
+            }
+        })
+        .catch(error => {
+            console.error('新任务路线规划API调用失败:', error);
+            // 如果API失败，使用备选方案
+            drawNewTaskFallbackRoute(startPoint, endPoint);
+        });
+}
+
+// 备选方案：如果API失败，使用简化路径
+function drawNewTaskFallbackRoute(startPoint, endPoint) {
+    console.log('使用新任务备选路径方案');
+    
+    const pathCoordinates = [startPoint.position, endPoint.position];
+    
+    const routeLine = new AMap.Polyline({
+        path: pathCoordinates,
+        strokeColor: '#e74c3c',
+        strokeWeight: 8,
+        strokeOpacity: 0.9,
+        strokeStyle: 'solid',
+        zIndex: 1000
+    });
+    
+    routeLine.setMap(map);
+    window.newTaskRoute = routeLine;
+    
+    // 计算总距离（简化计算）
+    const dx = endPoint.position[0] - startPoint.position[0];
+    const dy = endPoint.position[1] - startPoint.position[1];
+    const totalDistance = Math.sqrt(dx * dx + dy * dy) * 111;
+    
+    // 显示路线信息
+    const routeInfo = new AMap.InfoWindow({
+        content: `<div style="padding: 15px; min-width: 300px;">
+            <h4 style="margin: 0 0 10px 0; color: #e74c3c;">🚗 新任务运输路线（备选方案）</h4>
+            <p style="margin: 5px 0;">📍 起点：青神县综合物流园区</p>
+            <p style="margin: 5px 0;">📍 终点：百花村</p>
+            <p style="margin: 5px 0;">📏 估算距离：约${totalDistance.toFixed(1)}公里</p>
+            <p style="margin: 5px 0;">⏱️ 预计时间：约${Math.round(totalDistance * 2)}分钟</p>
+            <p style="margin: 5px 0;">🛣️ 路线类型：简化路径</p>
+            <p style="margin: 5px 0;">📦 货物：农产品配送 2.5吨</p>
+            <p style="margin: 5px 0;">🚛 车辆：川A-00001</p>
+            <p style="margin: 5px 0;">🎯 任务ID：PD2023061500</p>
+            <p style="margin: 5px 0; color: #f39c12;">⚠️ 注意：当前使用简化路径</p>
+            <p style="margin: 5px 0; color: #e74c3c;">🔧 如需真实道路路径，请配置有效的高德地图API密钥</p>
+        </div>`
+    });
+    
+    const midPoint = pathCoordinates[Math.floor(pathCoordinates.length / 2)];
+    setTimeout(() => {
+        routeInfo.open(map, midPoint);
+    }, 1000);
+    
+    map.setFitView([routeLine], false, [60, 60, 60, 60]);
+    
+    console.log('新任务备选路径方案已绘制完成');
+}
+
+// 清除新任务路线
+function clearNewTaskRoute() {
+    if (window.newTaskRoute) {
+        map.remove(window.newTaskRoute);
+        window.newTaskRoute = null;
+        console.log('新任务路线已清除');
+    }
+}
+
 // 页面加载完成后初始化地图
 document.addEventListener('DOMContentLoaded', () => {
     // 等待高德地图API完全加载
@@ -680,6 +832,8 @@ document.addEventListener('DOMContentLoaded', () => {
             window.drawCompleteRouteSimulation = drawCompleteRouteSimulation; // 暴露新函数
             window.clearCompleteRoute = clearCompleteRoute; // 暴露新函数
             window.drawFallbackRoute = drawFallbackRoute; // 暴露备选方案函数
+            window.drawNewTaskRoute = drawNewTaskRoute; // 暴露新任务路线函数
+            window.clearNewTaskRoute = clearNewTaskRoute; // 暴露清除新任务路线函数
             
             // 确保地图聚焦到政府位置
             setTimeout(() => {

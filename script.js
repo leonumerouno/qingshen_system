@@ -145,6 +145,23 @@ const app = createApp({
     };
 
     const trackVehicle = (vehicleId) => ElMessage({ message: `正在追踪车辆 ${vehicleId}`, type: 'info' });
+    
+    // 新增：追踪新任务（青神县综合物流园区到百花村）
+    const trackNewTask = () => {
+      ElMessage({ message: '正在追踪新任务：青神县综合物流园区 → 百花村', type: 'info' });
+      
+      // 检查地图是否已初始化
+      if (window.map && window.drawNewTaskRoute) {
+        // 调用新任务的路径规划
+        window.drawNewTaskRoute();
+        
+        setTimeout(() => {
+          ElMessage({ message: '路径规划完成！显示青神县综合物流园区到百花村的运输路线', type: 'success' });
+        }, 1500);
+      } else {
+        ElMessage({ message: '地图功能未初始化', type: 'error' });
+      }
+    };
     const viewDetails = (taskId) => ElMessage({ message: `查看任务 ${taskId} 详情`, type: 'info' });
     const communicateWithDriver = (vehicleId) => {
       const v = vehicles.find(x => x.id === vehicleId);
@@ -229,7 +246,7 @@ const app = createApp({
       statusFilter, viewFilter, selectedVehicle,
       vehicles, tasks, currentVehicle,
       selectVehicle, handleIntelligentAllocation, handleRoutePlanning,
-      trackVehicle, viewDetails, communicateWithDriver, startRealTimeTracking,
+      trackVehicle, trackNewTask, viewDetails, communicateWithDriver, startRealTimeTracking,
       setActiveFilter, viewAllTasks, handleStatusFilterChange, viewAllVehicles,
       switchToParkManagement, switchToFarmlandDetails
     };
